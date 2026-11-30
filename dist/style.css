@@ -16,3 +16,14 @@
 .reveal.is-visible{opacity:1;transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 .hero-photo-frame img{object-position:50% 0%}
+.floating-menu-toggle{display:none}
+@media(max-width:700px){
+  .site-header.menu-floated{background:transparent;border-color:transparent;backdrop-filter:none}
+  .site-header.menu-floated:not(.menu-open){visibility:hidden;pointer-events:none}
+  .site-header.menu-floated.menu-open{visibility:visible;pointer-events:none;background:transparent;border:0;backdrop-filter:none}
+  .site-header.menu-floated.menu-open .brand,.site-header.menu-floated.menu-open .menu-toggle{visibility:hidden}
+  .site-header.menu-floated .main-nav.open{position:fixed;top:calc(env(safe-area-inset-top,0px) + 72px);right:16px;left:auto;width:min(320px,calc(100vw - 32px));z-index:44;padding:14px 20px 20px;background:#111214;border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 30px #0009;visibility:visible;pointer-events:auto;align-items:stretch;gap:0;flex-direction:column}
+  .floating-menu-toggle.visible{position:fixed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;top:calc(env(safe-area-inset-top,0px) + 12px);right:16px;z-index:45;width:48px;height:48px;padding:10px;border:1px solid rgba(255,255,255,.18);border-radius:4px;background:rgba(10,10,11,.96);box-shadow:0 8px 22px #0008;color:#fff}
+  .floating-menu-toggle span{display:block;width:22px;height:2px;background:#fff}
+  .floating-menu-toggle:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+}
