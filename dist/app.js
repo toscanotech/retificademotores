@@ -1,22 +1,36 @@
 const menuToggle=document.querySelector('.menu-toggle');
+const floatingMenuToggle=document.querySelector('.floating-menu-toggle');
 const mainNav=document.querySelector('.main-nav');
 const header=document.querySelector('.site-header');
 const dialog=document.querySelector('#lead-dialog');
 const closeDialog=dialog.querySelector('.dialog-close');
 let previousFocus=null;
 
-menuToggle.addEventListener('click',()=>{
-  const open=menuToggle.getAttribute('aria-expanded')!=='true';
-  menuToggle.setAttribute('aria-expanded',String(open));
-  menuToggle.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
+function setMenuOpen(open){
+  [menuToggle,floatingMenuToggle].forEach(toggle=>{
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
+  });
   mainNav.classList.toggle('open',open);
-});
+  header.classList.toggle('menu-open',open&&header.classList.contains('menu-floated'));
+}
+function toggleMenu(){setMenuOpen(mainNav.classList.contains('open')?false:true)}
+menuToggle.addEventListener('click',toggleMenu);
+floatingMenuToggle.addEventListener('click',toggleMenu);
 mainNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
-  menuToggle.setAttribute('aria-expanded','false');
-  menuToggle.setAttribute('aria-label','Abrir menu');
-  mainNav.classList.remove('open');
+  setMenuOpen(false);
 }));
-window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>18),{passive:true});
+function updateHeader(){
+  const isScrolled=window.scrollY>18;
+  header.classList.toggle('scrolled',isScrolled);
+  const floating=window.matchMedia('(max-width: 700px)').matches&&window.scrollY>110;
+  header.classList.toggle('menu-floated',floating);
+  floatingMenuToggle.classList.toggle('visible',floating);
+  if(!floating&&mainNav.classList.contains('open'))setMenuOpen(false);
+}
+window.addEventListener('scroll',updateHeader,{passive:true});
+window.addEventListener('resize',updateHeader);
+updateHeader();
 
 function openLead(){
   previousFocus=document.activeElement;
