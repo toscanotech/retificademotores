@@ -163,15 +163,15 @@
   <div class="dialog-backdrop" id="lead-dialog" aria-hidden="true">
     <section class="lead-dialog-card" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
       <button class="dialog-close" type="button" aria-label="Fechar formulário">×</button>
-      <div class="dialog-icon" aria-hidden="true">R</div><div class="section-kicker">ATENDIMENTO DIRETO</div>
-      <h2 id="dialog-title">Conte o que seu motor precisa.</h2><p>Preencha os dados e continue a conversa com Pedro Augusto pelo WhatsApp.</p>
+      <div class="dialog-icon" aria-hidden="true">R</div><div class="section-kicker">ORÇAMENTO E INFORMAÇÕES</div>
+      <h2 id="dialog-title">Como podemos ajudar?</h2><p>Preencha os campos para montar sua mensagem para o WhatsApp.</p>
       <form class="lead-form dialog-form" id="dialog-lead-form">
         <label for="dialog-name">Seu nome</label><input id="dialog-name" name="name" autocomplete="name" placeholder="Como podemos chamar você?" required>
-        <label for="dialog-service">Serviço desejado</label><select id="dialog-service" name="service" required><option value="">Selecione</option><option>Retífica de motor</option><option>Avaliação de motor</option><option>Motor diesel</option><option>Outro serviço</option></select>
-        <label for="dialog-vehicle">Veículo e combustível</label><input id="dialog-vehicle" name="vehicle" placeholder="Ex.: modelo, ano e combustível">
-        <label for="dialog-details">Observação (opcional)</label><textarea id="dialog-details" name="details" rows="3" placeholder="Conte brevemente o que aconteceu"></textarea>
+        <div class="form-row"><div><label for="dialog-vehicle">Veículo</label><input id="dialog-vehicle" name="vehicle" placeholder="Marca e modelo"></div><div><label for="dialog-year">Ano</label><input id="dialog-year" name="year" inputmode="numeric" placeholder="Ex.: 2018"></div></div>
+        <div class="form-row"><div><label for="dialog-fuel">Combustível</label><select id="dialog-fuel" name="fuel"><option value="">Selecione</option><option>Gasolina</option><option>Álcool</option><option>Diesel</option><option>Outro</option></select></div><div><label for="dialog-service">O que precisa?</label><select id="dialog-service" name="service" required><option value="">Selecione</option><option>Retífica de motor</option><option>Avaliação de motor</option><option>Motor diesel</option><option>Outro serviço</option></select></div></div>
+        <label for="dialog-details">Detalhes (opcional)</label><textarea id="dialog-details" name="details" rows="3" placeholder="Conte brevemente o que aconteceu"></textarea>
         <button class="button button-primary form-submit" type="submit">Enviar pelo WhatsApp <span aria-hidden="true">↗</span></button>
-        <small>Seus dados não são armazenados pelo site.</small>
+        <small>O site não armazena os dados preenchidos. Eles serão incluídos na mensagem do WhatsApp.</small>
       </form>
     </section>
   </div>
