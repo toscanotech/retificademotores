@@ -17,6 +17,12 @@ function setMenuOpen(open){
 function toggleMenu(){setMenuOpen(mainNav.classList.contains('open')?false:true)}
 menuToggle.addEventListener('click',toggleMenu);
 floatingMenuToggle.addEventListener('click',toggleMenu);
+document.addEventListener('click',event=>{
+  if(!mainNav.classList.contains('open'))return;
+  const target=event.target;
+  if(mainNav.contains(target)||menuToggle.contains(target)||floatingMenuToggle.contains(target))return;
+  setMenuOpen(false);
+});
 mainNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
   setMenuOpen(false);
 }));
